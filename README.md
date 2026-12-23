@@ -1,6 +1,6 @@
 # 🤖 Applied Machine Learning Portfolio: From Foundational Algorithms to Advanced Imbalanced Learning
 
-Welcome to the **Applied Machine Learning Projects Suite**. This repository contains six comprehensive, end-to-end machine learning projects designed and implemented using Python, Scikit-Learn, and Jupyter Notebooks.
+Welcome to the **Applied Machine Learning Projects Suite**. This repository contains seven comprehensive, end-to-end machine learning projects designed and implemented using Python, Scikit-Learn, and Jupyter Notebooks.
 
 Each project walks through the complete data science and machine learning lifecycle:
 1. **Exploratory Data Analysis (EDA) & Data Storytelling**
@@ -22,6 +22,7 @@ Each project walks through the complete data science and machine learning lifecy
 | **04** | **[Student Academic Performance](./04-Student-Performance)** | Education Analytics | Dual Problem: Continuous Index Prediction vs Binary Pass/Fail Decision | **Linear Regression (R² = 98.7%, RMSE = 2.15)**, **SVM (97.8% Accuracy)** |
 | **05** | **[Stroke Prediction & SMOTE Balancing](./05-Stroke-Prediction)** | Healthcare / Clinical AI | Resolving the **Accuracy Paradox** on Heavily Imbalanced Clinical Data | **SMOTE Resampling: Recall boosted from 0% → 80%+**, **Logistic Regression**, **SVM** |
 | **06** | **[Titanic Survival Prediction](./06-Titanic-Survival-Prediction)** | Classification / Maritime | Binary Survival Classification (`Survived` = `0` vs `1`) using `ColumnTransformer` & `Pipeline` | **Logistic Regression (81.01% Accuracy, 0.7639 F1-Score)** |
+| **07** | **[Laptop Price Prediction](./07-Laptop-Price-Prediction)** | Hardware / E-Commerce | Continuous Laptop Price Regression (7 algorithms + `GridSearchCV` tuning) | **Random Forest ($R^2$ = 0.7991, RMSE = 15,300.46)**, **LightGBM ($R^2$ = 0.7958)** |
 
 ---
 
@@ -62,6 +63,11 @@ Each project walks through the complete data science and machine learning lifecy
 - **Pipeline Architecture**: Built a unified Scikit-Learn `Pipeline` with a `ColumnTransformer` combining median imputation + `StandardScaler` for numerical columns and most-frequent imputation + `OneHotEncoder` for categorical columns, followed by `LogisticRegression`.
 - **Results**: Achieved **81.01% Accuracy**, **78.57% Precision**, **74.32% Recall**, and **0.7639 F1-Score** on the 20% holdout test set (`random_state=42`).
 
+### 7️⃣ [Laptop Price Prediction](./07-Laptop-Price-Prediction)
+- **Problem**: Predicting continuous laptop prices based on brand, category, screen resolution (`PPI`, `Touchscreen`, `IPS`), CPU family/clock speed, RAM, multi-drive storage (`SSD_GB`, `HDD_GB`, `Flash_GB`, `Hybrid_GB`), GPU tier, OS, and weight.
+- **Data Cleaning & Feature Engineering**: Handled `'?'` placeholders, `29` duplicate rows, impossible `Inches`/`Weight_kg` entry errors, and parsed composite text specifications into structured features.
+- **Results**: Benchmarked 7 regression models (**Linear Regression**, **KNN**, **SVR**, **Decision Tree**, **Random Forest**, **LightGBM**, **XGBoost**); **Random Forest Regressor** achieved the top baseline score (**$R^2$ = 0.7991**, **RMSE = 15,300.46**, **MAE = 9,747.47**) and was further tuned via 5-fold `GridSearchCV` (**MAE improved to 9,666.61**).
+
 ---
 
 ## 🛠️ Tech Stack & Algorithms Implemented
@@ -69,7 +75,7 @@ Each project walks through the complete data science and machine learning lifecy
 - **Languages & Frameworks**: Python 3, Jupyter Notebook
 - **Core Libraries**: NumPy, Pandas, Scikit-Learn, Imbalanced-Learn (`imblearn.over_sampling.SMOTE`), Matplotlib, Seaborn
 - **Algorithms Evaluated**:
-  - **Regression**: Ordinary Least Squares (Linear Regression), K-Nearest Neighbors Regressor (KNN), Support Vector Regressor (SVR)
+  - **Regression**: Ordinary Least Squares (Linear Regression), K-Nearest Neighbors Regressor (KNN), Support Vector Regressor (SVR), Decision Tree Regressor, Random Forest Regressor, LightGBM, XGBoost
   - **Classification**: Logistic Regression, K-Nearest Neighbors Classifier (KNN), Support Vector Classifier (SVC / LinearSVC), Gaussian Naive Bayes
   - **Resampling**: SMOTE (Synthetic Minority Over-sampling Technique)
   - **Feature Preprocessing**: `StandardScaler`, `MinMaxScaler`, `OneHotEncoder`, `LabelEncoder`, `SimpleImputer`
@@ -105,6 +111,11 @@ Applied-Machine-Learning-Projects/
 ├── 06-Titanic-Survival-Prediction/
 │   ├── train.csv
 │   └── titanic_ml_project.ipynb
+│
+├── 07-Laptop-Price-Prediction/
+│   ├── laptopData.csv
+│   ├── laptop_price_prediction.ipynb
+│   └── README.md
 │
 ├── .gitignore
 └── README.md
