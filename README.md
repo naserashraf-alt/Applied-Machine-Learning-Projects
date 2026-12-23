@@ -1,6 +1,6 @@
 # 🤖 Applied Machine Learning Portfolio: From Foundational Algorithms to Advanced Imbalanced Learning
 
-Welcome to the **Applied Machine Learning Projects Suite**. This repository contains five comprehensive, end-to-end machine learning projects designed and implemented using Python, Scikit-Learn, and Jupyter Notebooks.
+Welcome to the **Applied Machine Learning Projects Suite**. This repository contains six comprehensive, end-to-end machine learning projects designed and implemented using Python, Scikit-Learn, and Jupyter Notebooks.
 
 Each project walks through the complete data science and machine learning lifecycle:
 1. **Exploratory Data Analysis (EDA) & Data Storytelling**
@@ -21,6 +21,7 @@ Each project walks through the complete data science and machine learning lifecy
 | **03** | **[House Rent Prediction](./03-House-Rent-Prediction)** | Real Estate | Dual Problem: Continuous Rent Valuation vs Price Tier Categorization | **Linear Regression**, **SVR**, **KNN Regressor / Classifier** |
 | **04** | **[Student Academic Performance](./04-Student-Performance)** | Education Analytics | Dual Problem: Continuous Index Prediction vs Binary Pass/Fail Decision | **Linear Regression (R² = 98.7%, RMSE = 2.15)**, **SVM (97.8% Accuracy)** |
 | **05** | **[Stroke Prediction & SMOTE Balancing](./05-Stroke-Prediction)** | Healthcare / Clinical AI | Resolving the **Accuracy Paradox** on Heavily Imbalanced Clinical Data | **SMOTE Resampling: Recall boosted from 0% → 80%+**, **Logistic Regression**, **SVM** |
+| **06** | **[Titanic Survival Prediction](./06-Titanic-Survival-Prediction)** | Classification / Maritime | Binary Survival Classification (`Survived` = `0` vs `1`) using `ColumnTransformer` & `Pipeline` | **Logistic Regression (81.01% Accuracy, 0.7639 F1-Score)** |
 
 ---
 
@@ -55,6 +56,11 @@ Each project walks through the complete data science and machine learning lifecy
 - **Tasks**:
   - Continuous valuation via **Linear Regression**, **KNN Regressor**, and **Support Vector Regressor (SVR)**.
   - Rental category tier classification via **Logistic Regression**, **KNN Classifier**, **Naive Bayes**, and **SVC**.
+
+### 6️⃣ [Titanic Survival Prediction](./06-Titanic-Survival-Prediction)
+- **Problem**: Predicting passenger survival on the Titanic (`Survived`: `0` vs `1`) from demographic and ticket features (`Pclass`, `Sex`, `Age`, `SibSp`, `Parch`, `Fare`, `Embarked`).
+- **Pipeline Architecture**: Built a unified Scikit-Learn `Pipeline` with a `ColumnTransformer` combining median imputation + `StandardScaler` for numerical columns and most-frequent imputation + `OneHotEncoder` for categorical columns, followed by `LogisticRegression`.
+- **Results**: Achieved **81.01% Accuracy**, **78.57% Precision**, **74.32% Recall**, and **0.7639 F1-Score** on the 20% holdout test set (`random_state=42`).
 
 ---
 
@@ -95,6 +101,10 @@ Applied-Machine-Learning-Projects/
 │   ├── healthcare-dataset-stroke-data.csv
 │   ├── stroke_processed.csv
 │   └── Stroke_Classification_Balanced.ipynb
+│
+├── 06-Titanic-Survival-Prediction/
+│   ├── train.csv
+│   └── titanic_ml_project.ipynb
 │
 ├── .gitignore
 └── README.md
